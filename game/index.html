@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="brand-mark" aria-hidden="true"><span class="lamp lamp-a"></span><span class="lamp lamp-b"></span></div>
+      <div>
+        <h1>Twin Lanterns</h1>
+        <p>Spot the difference &middot; six hand-drawn scenes</p>
+      </div>
+    </div>
+    <nav id="levels" aria-label="Scenes"></nav>
+  </header>
+
+  <section id="hud" aria-label="Score">
+    <div class="stat stat-big"><span class="stat-label">Still hiding</span><strong id="remaining">8</strong></div>
+    <div class="stat"><span class="stat-label">Found</span><strong id="found-count">0 / 8</strong></div>
+    <div class="stat"><span class="stat-label">Time</span><strong id="timer">2:30</strong></div>
+    <div class="stat"><span class="stat-label">Score</span><strong id="score">0</strong></div>
+    <div class="stat"><span class="stat-label">Streak</span><strong id="streak">&times;1</strong></div>
+    <div class="stat"><span class="stat-label">Mistakes</span><strong id="mistakes">0</strong></div>
+    <div id="hud-buttons">
+      <button id="hint-btn" type="button">Hint <span id="hints-left">(3)</span></button>
+      <button id="restart-btn" type="button">Restart</button>
+      <button id="sound-btn" type="button">Sound on</button>
+    </div>
+  </section>
+
+  <div id="progress-wrap" aria-hidden="true"><div id="progress-bar"></div></div>
+  <p id="scene-line"><strong id="scene-name">Harbor Dawn</strong> <span id="scene-tag"></span></p>
+
+  <section id="panels">
+    <figure class="panel">
+      <figcaption><span class="panel-badge badge-a">A</span> Original</figcaption>
+      <div class="canvas-wrap" id="wrap-a">
+        <canvas id="canvas-a" width="640" height="480" tabindex="0" aria-label="Original picture. Click a difference, or use arrow keys and Enter."></canvas>
+      </div>
+    </figure>
+    <figure class="panel">
+      <figcaption><span class="panel-badge badge-b">B</span> The twin</figcaption>
+      <div class="canvas-wrap" id="wrap-b">
+        <canvas id="canvas-b" width="640" height="480" tabindex="0" aria-label="Twin picture. Click a difference, or use arrow keys and Enter."></canvas>
+      </div>
+    </figure>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <h2 id="overlay-title">Scene complete</h2>
+        <p id="overlay-stars" aria-label="Stars earned"></p>
+        <p id="overlay-text"></p>
+        <div id="overlay-buttons">
+          <button id="overlay-next" type="button">Next scene</button>
+          <button id="overlay-replay" type="button">Play again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="below">
+    <div id="message" role="status" aria-live="polite">Click either picture where the two disagree.</div>
+    <ol id="found-list" aria-label="Differences found so far"></ol>
+    <p id="keys">Mouse: click a difference in either panel. Keys: arrows move the ring, Enter marks it, Tab switches panel, H hint, R restart, 1&ndash;6 jump to a scene. A wrong click costs 5 seconds.</p>
+  </section>
+</main>
+<script src="src/scenes.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
